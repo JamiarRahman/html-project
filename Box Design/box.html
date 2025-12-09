@@ -1,0 +1,201 @@
+<!-- boxes.html -->
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>HTML Box Designs — Examples</title>
+  <style>
+    :root{
+      --bg: #0f172a;
+      --card-bg: #0b1220;
+      --glass-bg: rgba(255,255,255,0.06);
+      --accent: #7c3aed;
+      --muted: #94a3b8;
+      --glass-border: rgba(255,255,255,0.08);
+      font-family: Inter, "Segoe UI", Roboto, sans-serif;
+    }
+    html,body{height:100%}
+    body{
+      margin:0;
+      padding:32px;
+      background: linear-gradient(180deg,#071029 0%, #081229 50%, #07102a 100%);
+      color:#e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.4;
+    }
+
+    h1{
+      margin:0 0 18px 0;
+      font-size:20px;
+      letter-spacing:0.2px;
+    }
+    p.lead{color:var(--muted); margin-top:6px; margin-bottom:18px}
+
+    /* Grid */
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+      gap:18px;
+      align-items:start;
+    }
+
+    /* 1. Simple card */
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border:1px solid rgba(255,255,255,0.03);
+      padding:16px;
+      border-radius:12px;
+      box-shadow: 0 1px 0 rgba(255,255,255,0.02) inset;
+    }
+    .card h3{margin:0 0 8px 0; font-size:16px}
+    .card p{margin:0; color:var(--muted); font-size:14px}
+
+    /* 2. Elevated shadow card */
+    .elevated{
+      background:#071126;
+      border-radius:14px;
+      padding:18px;
+      transition: transform .18s cubic-bezier(.2,.9,.3,1), box-shadow .18s;
+      box-shadow: 0 8px 30px rgba(2,6,23,0.6);
+      border:1px solid rgba(124,58,237,0.08);
+    }
+    .elevated:hover{
+      transform: translateY(-6px) scale(1.01);
+      box-shadow: 0 18px 50px rgba(2,6,23,0.75);
+    }
+
+    /* 3. Glassmorphism */
+    .glass{
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(8px) saturate(120%);
+      -webkit-backdrop-filter: blur(8px) saturate(120%);
+      padding:18px;
+      border-radius:14px;
+      box-shadow: 0 6px 20px rgba(2,6,23,0.45);
+    }
+    .glass small{display:block; color:var(--muted); margin-top:8px}
+
+    /* 4. Gradient box */
+    .gradient-box{
+      padding:18px;
+      border-radius:12px;
+      background: linear-gradient(135deg, #7c3aed 0%, #06b6d4 100%);
+      color:#041129;
+      font-weight:600;
+      box-shadow: 0 8px 30px rgba(124,58,237,0.18);
+    }
+
+    /* 5. Info box (icon + text) */
+    .info{
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+      padding:14px;
+      border-radius:12px;
+      background: linear-gradient(180deg, rgba(10,20,34,0.6), rgba(10,20,34,0.45));
+      border:1px solid rgba(255,255,255,0.03);
+    }
+    .info .icon{
+      min-width:44px;
+      height:44px;
+      border-radius:10px;
+      display:grid;
+      place-items:center;
+      font-weight:700;
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+      box-shadow: 0 6px 18px rgba(2,6,23,0.45);
+      color:var(--accent);
+    }
+    .info .body h4{margin:0 0 6px 0; font-size:15px}
+    .info .body p{margin:0; color:var(--muted); font-size:13px}
+
+    /* 6. Notification / alert boxes */
+    .alerts{display:flex; flex-direction:column; gap:10px}
+    .alert{
+      padding:12px 14px;
+      border-radius:10px;
+      font-size:14px;
+      display:flex;
+      gap:10px;
+      align-items:center;
+    }
+    .alert.success{background:linear-gradient(180deg, rgba(16,185,129,0.12), rgba(16,185,129,0.06)); color:#bff3df; border:1px solid rgba(16,185,129,0.12)}
+    .alert.warn{background:linear-gradient(180deg, rgba(250,204,21,0.08), rgba(250,204,21,0.03)); color:#fff5d6; border:1px solid rgba(250,204,21,0.08)}
+    .alert.danger{background:linear-gradient(180deg, rgba(239,68,68,0.08), rgba(239,68,68,0.04)); color:#ffdede; border:1px solid rgba(239,68,68,0.08)}
+
+    /* tiny utilities */
+    .muted{color:var(--muted)}
+    .row{display:flex; gap:10px; align-items:center}
+    .btn{
+      padding:8px 12px;border-radius:8px;border:0;background:rgba(255,255,255,0.03);color:inherit;cursor:pointer;font-size:13px;
+    }
+
+    /* responsive small screens tweak */
+    @media (max-width:420px){
+      body{padding:18px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>HTML Box Design Examples</h1>
+    <p class="lead">৬ ধরনের ready-to-use box/card — কপি করে আপনার প্রজেক্টে লাগান।</p>
+  </header>
+
+  <main class="grid" style="margin-top:12px">
+    <!-- 1. Simple -->
+    <section class="card" aria-label="Simple card">
+      <h3>Simple Card</h3>
+      <p>সাধারণ, পরিষ্কার কার্ড—বিষয়বস্তু দেখানোর জন্য উপযোগী।</p>
+      <div style="margin-top:12px" class="row">
+        <button class="btn">Read</button>
+        <button class="btn">Share</button>
+      </div>
+    </section>
+
+    <!-- 2. Elevated -->
+    <section class="elevated" aria-label="Elevated card">
+      <h3>Elevated Card</h3>
+      <p style="color:var(--muted)">হোভারে হালকা লিফট ও শ্যাডো—প্রিমিয়াম লুক।</p>
+    </section>
+
+    <!-- 3. Glassmorphism -->
+    <section class="glass" aria-label="Glassmorphism card">
+      <h3>Glassmorphism</h3>
+      <p class="muted">পাছারি ব্লার + সামান্য বর্ডার—মডার্ন ইউআই ডিজাইন।</p>
+      <small>উদাহরণস্বরূপ ন্যাভ বা কন্ট্রোল প্যানেলে ভালো লাগে।</small>
+    </section>
+
+    <!-- 4. Gradient -->
+    <section class="gradient-box" aria-label="Gradient box">
+      <div style="font-size:14px">Gradient Box</div>
+      <div style="font-size:13px; opacity:0.95; margin-top:6px">কল-টু-অ্যাকশন বা হিরো ছোট অংশ হিসেবে ব্যবহার করুন।</div>
+    </section>
+
+    <!-- 5. Info -->
+    <section class="info" aria-label="Info box">
+      <div class="icon">i</div>
+      <div class="body">
+        <h4>Information</h4>
+        <p>এই বক্সটি ছোট নির্দেশনা বা টিপস দেখাতে উপযুক্ত।</p>
+      </div>
+    </section>
+
+    <!-- 6. Alerts -->
+    <section style="padding:0; background:transparent; border:0">
+      <div class="alerts">
+        <div class="alert success"><strong>Success:</strong> অপারেশন সফলভাবে সম্পন্ন হয়েছে।</div>
+        <div class="alert warn"><strong>Warning:</strong> সতর্কতা — কিছু কনফিগারেশন মিসিং।</div>
+        <div class="alert danger"><strong>Error:</strong> সমস্যা হয়েছে — আবার চেষ্টা করুন।</div>
+      </div>
+    </section>
+  </main>
+
+  <footer style="margin-top:18px;color:var(--muted);font-size:13px">
+    <div>কাস্টমাইজ করতে চাইলে আমাকে বলুন — রং/আকার/অ্যানিমেশন অনুযায়ী কোড দেব।</div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,18 @@
+.jamiar{
+    height: 200px;
+    width: 200px;
+    background: #000;
+    border-radius: 50%;
+    border-style: solid;
+    border-width: 20px;
+    border-color: red;
+    margin: 10px;
+}
+
+#jamiar{
+    height: 150px;
+    width: 150px;
+    background: #000;
+}
+
+

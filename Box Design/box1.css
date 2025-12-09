@@ -1,0 +1,134 @@
+
+.box{
+  width: 250px;
+  height: 150px;
+  padding: 10px;
+  border: 3px solid navy;
+  margin: 15px;
+  border-radius: 10px;
+ box-shadow: 5px 5px 5px gray;
+ position: relative;
+ text-align: center;
+transition: all 0.1s step-end;
+
+
+}
+
+
+.box1{
+  width: 250px;
+  height: 150px;
+  padding: 10px;
+  background:radial-gradient(green , green,yellow);
+  border: 3px solid navy;
+  margin: 15px;
+  border-radius: 10px;
+ box-shadow: 5px 5px 5px rgb(0,0,0,);
+ position: relative;
+ text-align: center;
+ box-shadow: 5px 5px 5px rgba(242, 218, 218, 0.5);
+ transition: all 0.3s ease-in-out;
+}
+
+.box:hover {
+  background: radial-gradient(red, green,yellow);
+  transform: scale(1.05) ;
+}
+.box1:hover{
+  transform: scale(1.01);
+  background: linear-gradient(green, yellow, blue);
+}
+
+.hover-box {
+    width: 280px;
+    padding: 20px;
+    margin: 20px;
+    background: red;
+    border-radius: 10px;
+    text-align: center;
+    transition: all 0.3s ease-in;
+  }
+.hover-box:hover {
+    background: #333;
+    color: white;
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+  }
+
+
+
+
+  .section{
+    justify-content: space-around;
+    display: flex;
+    height: 90%;
+    width: 90%;
+    padding: 10px;
+    background-color: cadetblue;
+    box-shadow: 2px 2px 2px gray;
+  }
+.image{
+  background-image: url("logo.jpg");
+  height: 300px;
+  width: 300px;
+  border: 2px solid red;
+  box-shadow: 5px 5px 5px gray;
+  background-position: center;
+  background-size: contain;
+  background-attachment: box;
+    transition: all 0.1s ease-in;
+
+
+ 
+ 
+  
+}
+
+.image1{
+  background-image: url("logo.jpg");
+  height: 300px;
+  width: 300px;
+  border: 2px solid red;
+  box-shadow: 5px 5px 5px gray;
+  background-position: center;
+  background-size: cover;
+  background-attachment: box;
+    transition: all 0.1s ease-in;
+
+ 
+}
+
+.image2{
+
+  height: 300px;
+  width: 300px;
+  border: 2px solid red;
+  box-shadow: 5px 5px 5px gray;
+  background-position: center;
+  background-size: cover;
+  transition: all 0.1s ease-in-out;
+  background-image:  url('logo.jpg');
+
+  
+  
+
+}
+.image2:hover{
+
+  transform: scale(1.01);
+  box-shadow: 2px 5px 5px gray;
+}
+
+.image:hover{
+
+  transform: scale(1.01);
+  box-shadow: 2px 5px 5px gray;
+}
+.image1:hover{
+
+  transform: scale(1.05);
+  box-shadow: 2px 5px 5px gray;
+}
+
+
+
